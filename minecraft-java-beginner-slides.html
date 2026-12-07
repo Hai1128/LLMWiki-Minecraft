@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Java 版新手入門指南</title>
+<style>
+:root{--bg:#101810;--panel:#1d2b20;--panel2:#263a2a;--green:#79c653;--lime:#b5e66b;--cream:#f2f0d8;--muted:#bdc9b5;--brown:#8b5a35;--gold:#f3c969;--red:#e87968}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--cream)}
+body{overflow:hidden;background-image:linear-gradient(135deg,rgba(121,198,83,.06) 25%,transparent 25%),linear-gradient(315deg,rgba(139,90,53,.08) 25%,transparent 25%);background-size:36px 36px}
+.deck{height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+.slide{display:none;width:min(1120px,96vw);height:min(690px,88vh);background:linear-gradient(145deg,#203326,#17251b);border:4px solid #456342;box-shadow:0 14px 0 #0a100b,0 24px 55px #0009;position:relative;padding:54px 62px 68px;overflow:auto}
+.slide.active{display:flex;flex-direction:column}
+.slide:before{content:"";position:absolute;top:0;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,#79c653 0 28px,#4d8e3d 28px 56px)}
+.kicker{color:var(--lime);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.82rem}
+h1{font-size:clamp(2.4rem,5vw,4.7rem);line-height:1.08;margin:20px 0;color:#fff;text-shadow:4px 4px #31552c}
+h2{font-size:clamp(2rem,3.4vw,3rem);margin:12px 0 22px;color:#fff}
+h3{color:var(--lime);margin:0 0 9px;font-size:1.2rem}
+p,li{font-size:clamp(1rem,1.45vw,1.23rem);line-height:1.65;color:#e8eddf}
+.lead{font-size:1.35rem;color:var(--muted);max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.card{background:var(--panel2);border:2px solid #4b6945;padding:19px 21px;box-shadow:5px 5px 0 #101a12}
+.card p{margin:5px 0 0;font-size:1.02rem}
+.tag{display:inline-block;background:#395a35;color:#dff5c6;padding:5px 10px;margin:4px 5px 4px 0;font-size:.85rem;border:1px solid #6e9d56}
+.big-number{font-size:3.3rem;color:var(--gold);font-weight:900}
+.steps{display:flex;align-items:stretch;gap:9px;margin:20px 0;flex-wrap:wrap}
+.step{flex:1;min-width:130px;text-align:center;background:#2b432e;border:2px solid #62804d;padding:16px 10px;font-weight:700}
+.arrow{align-self:center;color:var(--gold);font-size:1.5rem}
+.callout{border-left:6px solid var(--gold);background:#3a3525;padding:14px 18px;margin-top:16px;color:#fff}
+.small{font-size:.88rem;color:var(--muted);line-height:1.5}
+.footer{position:absolute;bottom:18px;left:62px;right:62px;display:flex;justify-content:space-between;align-items:center;color:#a9b9a1;font-size:.85rem;border-top:1px solid #486044;padding-top:10px}
+.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--green);width:10%;transition:width .2s}
+.controls{position:fixed;right:22px;bottom:18px;display:flex;gap:9px;align-items:center}
+button{border:2px solid #70965b;background:#29452d;color:#fff;padding:10px 15px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #0a100b}
+button:hover{background:#416b3e}button:disabled{opacity:.4;cursor:not-allowed}
+.counter{color:#e8eddf;font-variant-numeric:tabular-nums;min-width:55px;text-align:center}
+.pixel{display:grid;grid-template-columns:repeat(5,22px);gap:3px;margin:28px 0}
+.pixel span{width:22px;height:22px;background:#79c653;box-shadow:inset -4px -4px #4b8d3c}
+.pixel span:nth-child(3n){background:#8b5a35;box-shadow:inset -4px -4px #633c27}
+.pixel span:nth-child(4n){background:#b5e66b;box-shadow:inset -4px -4px #79a848}
+ul{padding-left:1.25em;margin:8px 0}
+a{color:#c7ee8d}
+.source{font-size:.78rem;color:#9fb29a;margin-top:auto;padding-top:12px}
+@media(max-width:700px){.deck{padding:8px}.slide{width:100%;height:92vh;padding:35px 24px 76px}.grid{grid-template-columns:1fr}.footer{left:24px;right:24px}.controls{right:8px;bottom:8px}.lead{font-size:1.08rem}}
+
+.deck{padding:20px 24px 76px}.slide{width:min(1120px,100%);height:min(760px,100%);padding:clamp(26px,4vh,48px) clamp(24px,4vw,56px) 22px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}.slide.active>*{flex-shrink:0;min-width:0}.footer{position:static;inset:auto;margin-top:12px;gap:16px;align-items:flex-start;line-height:1.5}.footer span:last-child{flex-shrink:0;white-space:nowrap}.source{margin:auto 0 0;padding-top:20px;overflow-wrap:anywhere}.slide:first-child .footer{margin-top:auto}.slide:first-child .callout{margin-bottom:20px}h2{margin:10px 0 14px}.lead{margin:0 0 10px;font-size:clamp(1rem,1.7vw,1.22rem)}.grid{gap:12px;margin-top:8px}.card{padding:12px 16px}.card p{line-height:1.5}.steps{margin:14px 0;gap:7px}.step{padding:10px 8px;min-width:100px}.big-number{font-size:2.5rem}.callout{margin-top:12px;padding:10px 14px;line-height:1.5;overflow-wrap:anywhere}@media(max-width:700px){.deck{padding:8px 8px 68px}.slide{height:100%;padding:30px 20px 20px}.footer{font-size:.78rem}.grid{grid-template-columns:1fr}.steps .arrow{display:none}.step{min-width:120px}.controls{bottom:14px}}
+</style>
+</head>
+<body>
+<main class="deck">
+<section class="slide active">
+<div class="kicker">A beginner's field guide · Java Edition</div>
+<div class="pixel" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<h1>Minecraft Java 版<br>新手入門指南</h1>
+<p class="lead">從認識方塊世界開始，學習遊戲模式、生存、探索、模組與多人遊戲。</p>
+<div class="callout">這份簡報以 Minecraft LLM Wiki 的整理內容為主要知識來源，帶你一步步認識遊戲。</div>
+<div class="footer"><span>知識來源：Minecraft Java 版 LLM Wiki</span><span>01 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">01 · 基本概念</div><h2>Minecraft 是什麼？</h2>
+<p class="lead">Minecraft 是一款以方塊構成世界的沙盒遊戲。你可以自由決定要探索、採集、建造，或挑戰生存。</p>
+<div class="grid">
+<div class="card"><h3>⛏ 採集</h3><p>破壞方塊、取得木材、石頭與礦物，累積建造和製作所需的資源。</p></div>
+<div class="card"><h3>🧱 建造</h3><p>運用取得的方塊，打造房屋、農場、城堡，甚至大型機關。</p></div>
+<div class="card"><h3>🧭 探索</h3><p>走訪不同地形與生態域，尋找資源、村莊和未知地點。</p></div>
+<div class="card"><h3>⚔ 生存</h3><p>管理生命與飢餓，準備裝備，面對夜晚出現的敵對生物。</p></div>
+</div>
+<p class="source">Wiki 對應：wiki/01-遊戲基礎.md｜來源摘要：S01</p>
+<div class="footer"><span>Minecraft Java Edition · 新手教學</span><span>02 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">02 · 選擇玩法</div><h2>四種主要遊戲模式</h2>
+<div class="grid">
+<div class="card"><h3>生存 Survival</h3><p>需要收集資源、製作工具、管理生命與飢餓，是最經典的挑戰方式。</p></div>
+<div class="card"><h3>創造 Creative</h3><p>能使用大量方塊並自由飛行，適合建築、測試與發揮創意。</p></div>
+<div class="card"><h3>冒險 Adventure</h3><p>常用於自訂地圖，限制玩家任意破壞或放置方塊，依地圖規則體驗內容。</p></div>
+<div class="card"><h3>旁觀 Spectator</h3><p>以觀察世界為主，可以穿越方塊，但不能直接改變世界。</p></div>
+</div>
+<div class="callout"><b>另外認識：極限模式（Hardcore）</b> 是高風險的生存玩法，死亡後無法像一般生存模式正常重生。開始前先確認自己想挑戰的難度。</div>
+<p class="source">Wiki 對應：wiki/02-遊戲模式.md｜來源：S01、S02；模式說明參考 Minecraft Help。</p>
+<div class="footer"><span>先選擇適合自己的遊戲體驗</span><span>03 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">03 · 生存入門</div><h2>生存模式：第一天可以做什麼？</h2>
+<p class="lead">剛進入世界時，不必急著跑遠。先建立基本工具與安全的過夜位置。</p>
+<div class="steps">
+<div class="step"><div class="big-number">1</div>觀察環境</div><div class="arrow">→</div>
+<div class="step"><div class="big-number">2</div>取得木材</div><div class="arrow">→</div>
+<div class="step"><div class="big-number">3</div>製作工作台</div><div class="arrow">→</div>
+<div class="step"><div class="big-number">4</div>製作工具</div><div class="arrow">→</div>
+<div class="step"><div class="big-number">5</div>準備食物與住所</div>
+</div>
+<div class="grid">
+<div class="card"><h3>為什麼先收集木材？</h3><p>木材是許多初期製作流程的起點，可用來製作木材相關材料與工作台。</p></div>
+<div class="card"><h3>為什麼要準備過夜？</h3><p>夜晚可能遇到敵對生物。先準備照明、遮蔽處與補給，能降低初期風險。</p></div>
+</div>
+<p class="source">Wiki 對應：wiki/03-生存與合成.md｜來源摘要：S03。此為建議學習順序，非唯一玩法。</p>
+<div class="footer"><span>新手任務：先安全度過第一晚</span><span>04 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">04 · 製作系統</div><h2>合成與資源：把材料變成工具</h2>
+<p class="lead">合成（Crafting）是 Minecraft 的核心機制之一。玩家依照配方組合材料，製作新的物品。</p>
+<div class="grid">
+<div class="card"><h3>工作台</h3><p>提供較完整的合成格子，能製作更多種類的物品，是生存初期的重要工具。</p></div>
+<div class="card"><h3>工具</h3><p>斧頭、鎬子、鏟子等工具能協助採集不同資源；選擇適合的工具能提升效率。</p></div>
+<div class="card"><h3>資源管理</h3><p>木材、石材、礦物與食物各有用途。出發探索前，先想好要帶什麼。</p></div>
+<div class="card"><h3>逐步升級</h3><p>隨著探索與採集，逐漸取得更合適的材料，擴充裝備與建造能力。</p></div>
+</div>
+<div class="callout">小提醒：不同物品有不同合成配方。遊戲內配方書可以協助你查找已解鎖的合成方式。</div>
+<p class="source">Wiki 對應：wiki/03-生存與合成.md｜來源摘要：S03。</p>
+<div class="footer"><span>從簡單材料開始，逐步建立裝備</span><span>05 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">05 · 世界探索</div><h2>探索方塊世界</h2>
+<p class="lead">Minecraft 的世界由不同地形與生態域組成。探索時，準備比走得遠更重要。</p>
+<div class="grid">
+<div class="card"><h3>生態域 Biomes</h3><p>不同區域可能有不同地貌、植被、氣候特色與可取得的資源。</p></div>
+<div class="card"><h3>探索準備</h3><p>帶上食物、合適工具與照明，並留意回家的方向及周遭環境。</p></div>
+<div class="card"><h3>循序漸進</h3><p>先熟悉出生點附近，再逐步前往更遠的區域，降低迷路與補給不足的風險。</p></div>
+<div class="card"><h3>留下線索</h3><p>可用地標、路徑或座標協助辨認位置，讓探索更有方向。</p></div>
+</div>
+<div class="callout"><b>知識庫提醒：</b>目前 Wiki 對生態域、維度與各種生物的專門資料仍不足。本頁先介紹探索觀念，不臆測具體生成規則。</div>
+<p class="source">Wiki 對應：wiki/04-世界探索與生物.md｜來源摘要：S03；待補充專門資料。</p>
+<div class="footer"><span>探索前先準備，旅程更安心</span><span>06 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">06 · 生物與危險</div><h2>認識生物與基本防備</h2>
+<p class="lead">世界中會遇到各式生物。新手先學會觀察環境、保持補給與準備安全位置。</p>
+<div class="grid">
+<div class="card"><h3>觀察環境</h3><p>進入陌生區域時，留意周圍是否有危險，以及是否有可供躲避的地形。</p></div>
+<div class="card"><h3>保持補給</h3><p>攜帶食物與適合的工具，避免在資源不足時深入未知區域。</p></div>
+<div class="card"><h3>準備照明</h3><p>照亮活動與居住區域，並搭配遮蔽空間，降低夜間探索風險。</p></div>
+<div class="card"><h3>量力而為</h3><p>遇到不熟悉的敵對生物時，可以先撤退、補充裝備，再決定是否交戰。</p></div>
+</div>
+<div class="callout">本 Wiki 尚未收錄完整生物圖鑑與戰鬥數值，因此本頁以通用新手防備原則為主。</div>
+<p class="source">Wiki 對應：wiki/04-世界探索與生物.md｜目前來源：S03；專門生物資料待補。</p>
+<div class="footer"><span>先求安全，再挑戰未知</span><span>07 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">07 · 擴充玩法</div><h2>什麼是 Minecraft 模組？</h2>
+<p class="lead">模組（Mods）是玩家社群製作的擴充內容，可以增加功能、改變遊戲體驗或改善操作方式。</p>
+<div class="grid">
+<div class="card"><h3>Fabric 是什麼？</h3><p>Fabric 是 Java 版常見的模組工具鏈之一，協助載入相容的模組。</p></div>
+<div class="card"><h3>安裝前先確認</h3><p>遊戲版本、Java 版、模組載入器，以及模組所需的相依套件都必須相容。</p></div>
+</div>
+<div class="steps">
+<div class="step">下載 Fabric Installer</div><div class="arrow">→</div><div class="step">選擇遊戲版本</div><div class="arrow">→</div><div class="step">建立 Fabric 設定檔</div><div class="arrow">→</div><div class="step">放入相容模組</div>
+</div>
+<div class="callout">Windows 官方啟動器常見模組資料夾：<code>%appdata%\.minecraft\mods</code>。若使用 Modrinth 等第三方啟動器，請依該啟動器的實例管理方式操作。</div>
+<p class="source">Wiki 對應：wiki/05-模組安裝.md｜來源：S04、S05、S06；Fabric 官方文件。</p>
+<div class="footer"><span>模組安裝最重要的是版本與相依性</span><span>08 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">08 · 一起遊玩</div><h2>多人遊戲與伺服器</h2>
+<p class="lead">Minecraft 可以和朋友一起探索、建造與冒險。多人遊戲的連線方式，會依世界與伺服器的設定而不同。</p>
+<div class="grid">
+<div class="card"><h3>LAN 區域網路</h3><p>適合在同一個區域網路環境中，讓朋友加入目前開啟的世界。</p></div>
+<div class="card"><h3>私人伺服器</h3><p>可以建立長期運作的共同世界，玩家依伺服器位址與設定加入。</p></div>
+<div class="card"><h3>模組同步</h3><p>使用模組時，應確認伺服器與玩家端符合各模組的安裝及版本要求。</p></div>
+<div class="card"><h3>事前確認</h3><p>開始前確認遊戲版本、連線方式與伺服器規則，減少無法加入的問題。</p></div>
+</div>
+<div class="callout">本 Wiki 尚未匯入專門的 Java 版伺服器架設文件，因此本頁只介紹概念，不提供未經來源驗證的設定指令。</div>
+<p class="source">Wiki 對應：wiki/06-多人遊戲.md｜資料缺口已標記，後續可新增伺服器官方文件。</p>
+<div class="footer"><span>和朋友一起建立共同世界</span><span>09 / 10</span></div>
+</section>
+
+<section class="slide">
+<div class="kicker">09 · 學習回顧</div><h2>準備好開始你的方塊冒險了嗎？</h2>
+<p class="lead">從認識遊戲模式開始，練習採集、合成與生存，再慢慢探索模組及多人玩法。</p>
+<div class="grid">
+<div class="card"><h3>① 先認識規則</h3><p>了解生存、創造、冒險與旁觀模式的差異。</p></div>
+<div class="card"><h3>② 練習基本生存</h3><p>收集木材、製作工作台與工具，準備食物和安全住所。</p></div>
+<div class="card"><h3>③ 探索新世界</h3><p>循序探索不同區域，記得準備補給並留下方向線索。</p></div>
+<div class="card"><h3>④ 擴充遊戲體驗</h3><p>熟悉版本與相依性後，再嘗試安裝模組或加入多人伺服器。</p></div>
+</div>
+<div class="callout"><b>Wiki 的下一步：</b>補充生態域、生物圖鑑、維度與多人伺服器的專門來源，讓知識庫持續成長。</div>
+<p class="source">本簡報依據 Minecraft Java 版 LLM Wiki 初版內容製作；各頁面已標示對應 Wiki 與來源摘要。</p>
+<div class="footer"><span>Knowledge compiled from your Minecraft LLM Wiki</span><span>10 / 10</span></div>
+</section>
+</main>
+<div class="controls">
+<button id="prev" aria-label="上一頁">← 上一頁</button>
+<span class="counter" id="counter">1 / 10</span>
+<button id="next" aria-label="下一頁">下一頁 →</button>
+</div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const counter=document.getElementById('counter'),progress=document.getElementById('progress'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===current));slides[current].scrollTop=0;counter.textContent=`${current+1} / ${slides.length}`;progress.style.width=`${(current+1)/slides.length*100}%`;prev.disabled=current===0;next.disabled=current===slides.length-1;}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+let touchX=null;document.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)show(current+(dx<0?1:-1));touchX=null},{passive:true});
+show(0);
+</script>
+</body>
+</html>
